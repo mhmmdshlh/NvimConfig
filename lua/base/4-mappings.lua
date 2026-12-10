@@ -439,7 +439,7 @@ if is_available("nvim-autopairs") then
   maps.n["<leader>ua"] = { ui.toggle_autopairs, desc = "Autopairs [g]" }
 end
 maps.n["<leader>ub"] = { ui.toggle_background, desc = "Background [g]" }
-if is_available("nvim-cmp") then
+if is_available("blink.cmp") then
   maps.n["<leader>uc"] = { ui.toggle_cmp, desc = "Autocompletion [g]" }
 end
 if is_available("nvim-highlight-colors") then

@@ -636,8 +636,8 @@ return {
         search = false,  -- hlslens integration (display search result)
       },
       excluded_filetypes = {
-        "cmp_docs",
-        "cmp_menu",
+        "blink-cmp-documentation",
+        "blink-cmp-menu",
         "noice",
         "prompt",
         "TelescopePrompt",

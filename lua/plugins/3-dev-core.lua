@@ -19,12 +19,7 @@
 --       -> lazydev                        [lua lsp for nvim plugins]
 
 --       ## AUTO COMPLETION
---       -> nvim-cmp                       [auto completion engine]
---       -> cmp-nvim-buffer                [auto completion buffer]
---       -> cmp-nvim-path                  [auto completion path]
---       -> cmp-nvim-lsp                   [auto completion lsp]
---       -> cmp-luasnip                    [auto completion snippets]
---       -> cmp-copilot                    [auto completion copilot]
+--       -> blink.cmp                      [auto completion engine]
 
 local utils = require("base.utils")
 
@@ -76,8 +71,14 @@ return {
             ["ik"] = { query = "@block.inner", desc = "inside block" },
             ["ac"] = { query = "@class.outer", desc = "around class" },
             ["ic"] = { query = "@class.inner", desc = "inside class" },
-            ["a?"] = { query = "@conditional.outer", desc = "around conditional" },
-            ["i?"] = { query = "@conditional.inner", desc = "inside conditional" },
+            ["a?"] = {
+              query = "@conditional.outer",
+              desc = "around conditional",
+            },
+            ["i?"] = {
+              query = "@conditional.inner",
+              desc = "inside conditional",
+            },
             ["af"] = { query = "@function.outer", desc = "around function " },
             ["if"] = { query = "@function.inner", desc = "inside function " },
             ["al"] = { query = "@loop.outer", desc = "around loop" },
@@ -91,23 +92,44 @@ return {
           set_jumps = true,
           goto_next_start = {
             ["]k"] = { query = "@block.outer", desc = "Next block start" },
-            ["]f"] = { query = "@function.outer", desc = "Next function start" },
-            ["]a"] = { query = "@parameter.inner", desc = "Next parameter start" },
+            ["]f"] = {
+              query = "@function.outer",
+              desc = "Next function start",
+            },
+            ["]a"] = {
+              query = "@parameter.inner",
+              desc = "Next parameter start",
+            },
           },
           goto_next_end = {
             ["]K"] = { query = "@block.outer", desc = "Next block end" },
             ["]F"] = { query = "@function.outer", desc = "Next function end" },
-            ["]A"] = { query = "@parameter.inner", desc = "Next parameter end" },
+            ["]A"] = {
+              query = "@parameter.inner",
+              desc = "Next parameter end",
+            },
           },
           goto_previous_start = {
             ["[k"] = { query = "@block.outer", desc = "Previous block start" },
-            ["[f"] = { query = "@function.outer", desc = "Previous function start" },
-            ["[a"] = { query = "@parameter.inner", desc = "Previous parameter start" },
+            ["[f"] = {
+              query = "@function.outer",
+              desc = "Previous function start",
+            },
+            ["[a"] = {
+              query = "@parameter.inner",
+              desc = "Previous parameter start",
+            },
           },
           goto_previous_end = {
             ["[K"] = { query = "@block.outer", desc = "Previous block end" },
-            ["[F"] = { query = "@function.outer", desc = "Previous function end" },
-            ["[A"] = { query = "@parameter.inner", desc = "Previous parameter end" },
+            ["[F"] = {
+              query = "@function.outer",
+              desc = "Previous function end",
+            },
+            ["[A"] = {
+              query = "@parameter.inner",
+              desc = "Previous parameter end",
+            },
           },
         },
         swap = {
@@ -115,12 +137,21 @@ return {
           swap_next = {
             [">K"] = { query = "@block.outer", desc = "Swap next block" },
             [">F"] = { query = "@function.outer", desc = "Swap next function" },
-            [">A"] = { query = "@parameter.inner", desc = "Swap next parameter" },
+            [">A"] = {
+              query = "@parameter.inner",
+              desc = "Swap next parameter",
+            },
           },
           swap_previous = {
             ["<K"] = { query = "@block.outer", desc = "Swap previous block" },
-            ["<F"] = { query = "@function.outer", desc = "Swap previous function" },
-            ["<A"] = { query = "@parameter.inner", desc = "Swap previous parameter" },
+            ["<F"] = {
+              query = "@function.outer",
+              desc = "Swap previous function",
+            },
+            ["<A"] = {
+              query = "@parameter.inner",
+              desc = "Swap previous parameter",
+            },
           },
         },
       },
@@ -135,9 +166,9 @@ return {
   --  https://github.com/MeanderingProgrammer/render-markdown.nvim
   --  While on normal mode, markdown files will display highlights.
   {
-    'MeanderingProgrammer/render-markdown.nvim',
+    "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown" },
-    dependencies = { 'nvim-treesitter/nvim-treesitter' },
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
     opts = {
       heading = {
         sign = false,
@@ -146,14 +177,14 @@ return {
       },
       code = {
         sign = false,
-        width = 'block', -- use 'language' if colorcolumn is important for you.
+        width = "block", -- use 'language' if colorcolumn is important for you.
         right_pad = 1,
       },
       dash = {
-        width = 79
+        width = 79,
       },
       pipe_table = {
-        style = 'full', -- use 'normal' if colorcolumn is important for you.
+        style = "full", -- use 'normal' if colorcolumn is important for you.
       },
     },
   },
@@ -161,7 +192,7 @@ return {
   --  checkmate.nvim [markdown toogle checks]
   --  https://github.com/bngarren/checkmate.nvim
   {
-    'bngarren/checkmate.nvim',
+    "bngarren/checkmate.nvim",
     event = "User BaseDefered", -- Note: This plugin do not support 'BufEnter'
     opts = {
       files = { "*.md" },
@@ -210,19 +241,19 @@ return {
       -- NOTE: One of these files must be in your project root directory.
       --       Otherwise the debugger will end in the wrong directory and fail.
       root_markers = {
-        'settings.gradle',
-        'settings.gradle.kts',
-        'pom.xml',
-        'build.gradle',
-        'mvnw',
-        'gradlew',
-        'build.gradle',
-        'build.gradle.kts',
-        '.git',
+        "settings.gradle",
+        "settings.gradle.kts",
+        "pom.xml",
+        "build.gradle",
+        "mvnw",
+        "gradlew",
+        "build.gradle",
+        "build.gradle.kts",
+        ".git",
       },
     },
     config = function(_, opts)
-      require("java").setup(opts)               -- Setup.
+      require("java").setup(opts) -- Setup.
       vim.api.nvim_create_autocmd("FileType", { -- Enable for java files.
         desc = "Load this plugin for java files.",
         callback = function()
@@ -231,7 +262,7 @@ return {
           if lspconf and is_java then require("lspconfig").jdtls.setup({}) end
         end,
       })
-    end
+    end,
   },
 
   --  nvim-lspconfig [lsp default configs]
@@ -257,7 +288,7 @@ return {
       utils.apply_lsp_diagnostic_defaults() -- Only needs to be called once.
 
       -- Apply the lsp mappings to each client in each buffer.
-      vim.api.nvim_create_autocmd('LspAttach', {
+      vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(args)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
           local bufnr = args.buf
@@ -292,11 +323,13 @@ return {
       ui = {
         icons = {
           package_installed = require("base.utils").get_icon("MasonInstalled"),
-          package_uninstalled = require("base.utils").get_icon("MasonUninstalled"),
+          package_uninstalled = require("base.utils").get_icon(
+            "MasonUninstalled"
+          ),
           package_pending = require("base.utils").get_icon("MasonPending"),
         },
       },
-    }
+    },
   },
 
   -- none-ls-autoload.nvim [auto start none-ls clients]
@@ -307,32 +340,32 @@ return {
     event = "User BaseFile",
     dependencies = {
       "mason-org/mason.nvim",
-      "zeioth/none-ls-external-sources.nvim"
+      "zeioth/none-ls-external-sources.nvim",
     },
     opts = {
       -- Here you can add support for sources not oficially suppored by none-ls.
       external_sources = {
         -- diagnostics
-        'none-ls-external-sources.diagnostics.cpplint',
-        'none-ls-external-sources.diagnostics.eslint',
-        'none-ls-external-sources.diagnostics.eslint_d',
-        'none-ls-external-sources.diagnostics.flake8',
-        'none-ls-external-sources.diagnostics.luacheck',
-        'none-ls-external-sources.diagnostics.psalm',
-        'none-ls-external-sources.diagnostics.yamllint',
+        "none-ls-external-sources.diagnostics.cpplint",
+        "none-ls-external-sources.diagnostics.eslint",
+        "none-ls-external-sources.diagnostics.eslint_d",
+        "none-ls-external-sources.diagnostics.flake8",
+        "none-ls-external-sources.diagnostics.luacheck",
+        "none-ls-external-sources.diagnostics.psalm",
+        "none-ls-external-sources.diagnostics.yamllint",
 
         -- formatting
-        'none-ls-external-sources.formatting.autopep8',
-        'none-ls-external-sources.formatting.beautysh',
-        'none-ls-external-sources.formatting.easy-coding-standard',
-        'none-ls-external-sources.formatting.eslint',
-        'none-ls-external-sources.formatting.eslint_d',
-        'none-ls-external-sources.formatting.jq',
-        'none-ls-external-sources.formatting.latexindent',
-        'none-ls-external-sources.formatting.reformat_gherkin',
-        'none-ls-external-sources.formatting.rustfmt',
-        'none-ls-external-sources.formatting.standardrb',
-        'none-ls-external-sources.formatting.yq',
+        "none-ls-external-sources.formatting.autopep8",
+        "none-ls-external-sources.formatting.beautysh",
+        "none-ls-external-sources.formatting.easy-coding-standard",
+        "none-ls-external-sources.formatting.eslint",
+        "none-ls-external-sources.formatting.eslint_d",
+        "none-ls-external-sources.formatting.jq",
+        "none-ls-external-sources.formatting.latexindent",
+        "none-ls-external-sources.formatting.reformat_gherkin",
+        "none-ls-external-sources.formatting.rustfmt",
+        "none-ls-external-sources.formatting.standardrb",
+        "none-ls-external-sources.formatting.yq",
       },
     },
   },
@@ -351,7 +384,7 @@ return {
         command = "shfmt",
         args = { "-i", "2", "-filename", "$FILENAME" },
       })
-    end
+    end,
   },
 
   --  garbage-day.nvim [lsp garbage collector]
@@ -362,14 +395,17 @@ return {
     opts = {
       aggressive_mode = false,
       excluded_lsp_clients = {
-        "null-ls", "jdtls", "marksman", "lua_ls"
+        "null-ls",
+        "jdtls",
+        "marksman",
+        "lua_ls",
       },
       grace_period = (60 * 15),
       wakeup_delay = 3000,
       notifications = false,
       retries = 3,
       timeout = 1000,
-    }
+    },
   },
 
   --  lazy.nvim [lua lsp for nvim plugins]
@@ -401,7 +437,10 @@ return {
         { path = "nvim-neoclip.lua", mods = { "neoclip", "telescope" } },
         { path = "zen-mode.nvim", mods = { "zen-mode" } },
         { path = "vim-suda", mods = { "suda" } }, -- has vimscript
-        { path = "vim-matchup", mods = { "matchup", "match-up", "treesitter-matchup" } }, -- has vimscript
+        {
+          path = "vim-matchup",
+          mods = { "matchup", "match-up", "treesitter-matchup" },
+        }, -- has vimscript
         { path = "hop.nvim", mods = { "hop", "hop-treesitter", "hop-yank" } },
         { path = "nvim-autopairs", mods = { "nvim-autopairs" } },
         { path = "lsp_signature", mods = { "lsp_signature" } },
@@ -414,10 +453,19 @@ return {
         { path = "alpha-nvim", mods = { "alpha" } },
         { path = "nvim-notify", mods = { "notify" } },
         { path = "mini.indentscope", mods = { "mini.indentscope" } },
-        { path = "heirline-components.nvim", mods = { "heirline-components" } },
+        {
+          path = "heirline-components.nvim",
+          mods = { "heirline-components" },
+        },
         { path = "telescope.nvim", mods = { "telescope" } },
-        { path = "telescope-undo.nvim", mods = { "telescope", "telescope-undo" } },
-        { path = "telescope-fzf-native.nvim", mods = { "telescope", "fzf_lib"  } },
+        {
+          path = "telescope-undo.nvim",
+          mods = { "telescope", "telescope-undo" },
+        },
+        {
+          path = "telescope-fzf-native.nvim",
+          mods = { "telescope", "fzf_lib" },
+        },
         { path = "dressing.nvim", mods = { "dressing" } },
         { path = "noice.nvim", mods = { "noice", "telescope" } },
         { path = "nvim-web-devicons", mods = { "nvim-web-devicons" } },
@@ -429,30 +477,34 @@ return {
 
         { path = "nvim-treesitter", mods = { "nvim-treesitter" } },
         { path = "nvim-ts-autotag", mods = { "nvim-ts-autotag" } },
-        { path = "nvim-treesitter-textobjects", mods = { "nvim-treesitter", "nvim-treesitter-textobjects" } },
+        {
+          path = "nvim-treesitter-textobjects",
+          mods = { "nvim-treesitter", "nvim-treesitter-textobjects" },
+        },
         { path = "markdown.nvim", mods = { "render-markdown" } },
         { path = "nvim-highlight-colors", mods = { "nvim-highlight-colors" } },
         { path = "nvim-java", mods = { "java" } },
         { path = "nvim-lspconfig", mods = { "lspconfig" } },
         { path = "mason-lspconfig.nvim", mods = { "mason-lspconfig" } },
-        { path = "mason.nvim", mods = { "mason", "mason-core", "mason-registry", "mason-vendor" } },
+        {
+          path = "mason.nvim",
+          mods = { "mason", "mason-core", "mason-registry", "mason-vendor" },
+        },
         { path = "mason-extra-cmds", mods = { "masonextracmds" } },
         { path = "none-ls-autoload.nvim", mods = { "none-ls-autoload" } },
         { path = "none-ls.nvim", mods = { "null-ls" } },
         { path = "lazydev.nvim", mods = { "" } },
         { path = "garbage-day.nvim", mods = { "garbage-day" } },
-        { path = "cmp_luasnip", mods = { "cmp_luasnip" } },
-        { path = "cmp-buffer", mods = { "cmp_buffer" } },
-        { path = "cmp-path", mods = { "cmp_path" } },
-        { path = "cmp-nvim-lsp", mods = { "cmp_nvim_lsp" } },
-
         { path = "LuaSnip", mods = { "luasnip" } },
         { path = "friendly-snippets", mods = { "snippets" } }, -- has vimscript
         { path = "NormalSnippets", mods = { "snippets" } }, -- has vimscript
         { path = "telescope-luasnip.nvim", mods = { "telescop" } },
         { path = "gitsigns.nvim", mods = { "gitsigns" } },
         { path = "vim-fugitive", mods = { "fugitive" } }, -- has vimscript
-        { path = "aerial.nvim", mods = { "aerial", "telescope", "lualine", "resession" } },
+        {
+          path = "aerial.nvim",
+          mods = { "aerial", "telescope", "lualine", "resession" },
+        },
         { path = "litee.nvim", mods = { "litee" } },
         { path = "litee-calltree.nvim", mods = { "litee" } },
         { path = "dooku.nvim", mods = { "dooku" } },
@@ -462,12 +514,13 @@ return {
         { path = "copilot", mods = { "copilot" } },
         { path = "guess-indent.nvim", mods = { "guess-indent" } },
         { path = "compiler.nvim", mods = { "compiler" } },
-        { path = "overseer.nvim", mods = { "overseer", "lualine", "neotest", "resession", "cmp_overseer" } },
+        {
+          path = "overseer.nvim",
+          mods = { "overseer", "lualine", "neotest", "resession" },
+        },
         { path = "nvim-dap", mods = { "dap" } },
         { path = "nvim-nio", mods = { "nio" } },
         { path = "nvim-dap-ui", mods = { "dapui" } },
-        { path = "cmp-dap", mods = { "cmp_dap" } },
-        { path = "cmp-copilot", mods = { "cmp_copilot" } },
         { path = "mason-nvim-dap.nvim", mods = { "mason-nvim-dap" } },
 
         { path = "one-small-step-for-vimkind", mods = { "osv" } },
@@ -497,53 +550,82 @@ return {
     specs = { { "Bilal2453/luvit-meta", lazy = true } },
   },
 
---  AUTO COMPLETION --------------------------------------------------------
-{
-  "saghen/blink.cmp",
-  version = "1.*",
-  dependencies = {
-    "rafamadriz/friendly-snippets",
-    "L3MON4D3/LuaSnip",
-  },
-  event = "InsertEnter",
-  opts = {
-    enabled = function()
-      return vim.g.cmp_enabled ~= false
-    end,
-    snippets = { preset = "luasnip" },
-    keymap = {
-      preset = "none",
-      ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
-      ["<C-e>"] = { "hide", "fallback" },
-      ["<CR>"] = { "accept", "fallback" },
-      ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
-      ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
-      ["<C-j>"] = { "select_next", "fallback" },
-      ["<C-k>"] = { "select_prev", "fallback" },
-      ["<C-n>"] = { "select_next", "fallback" },
-      ["<C-p>"] = { "select_prev", "fallback" },
-      ["<C-u>"] = { "scroll_documentation_up", "fallback" },
-      ["<C-d>"] = { "scroll_documentation_down", "fallback" },
+  --  AUTO COMPLETION --------------------------------------------------------
+  {
+    "saghen/blink.cmp",
+    version = "1.*",
+    dependencies = {
+      "rafamadriz/friendly-snippets",
+      "L3MON4D3/LuaSnip",
+      "fang2hou/blink-copilot",
+      "milanglacier/minuet-ai.nvim",
     },
-    appearance = {
-      nerd_font_variant = "mono",
-    },
-    completion = {
-      list = { selection = { preselect = false, auto_insert = true } },
-      menu = { border = "rounded" },
-      documentation = { auto_show = true, window = { border = "rounded" } },
-    },
-    sources = {
-      default = { "lsp", "path", "snippets", "buffer", "lazydev" },
-      providers = {
-        lazydev = {
-          name = "LazyDev",
-          module = "lazydev.integrations.blink",
-          score_offset = 100,
+    event = "InsertEnter",
+    opts = {
+      enabled = function() return vim.g.cmp_enabled ~= false end,
+      snippets = { preset = "luasnip" },
+      keymap = {
+        preset = "none",
+        ["<C-Space>"] = { "show", "show_documentation", "hide_documentation" },
+        ["<C-e>"] = { "hide", "fallback" },
+        ["<CR>"] = { "accept", "fallback" },
+        ["<Tab>"] = { "select_next", "snippet_forward", "fallback" },
+        ["<S-Tab>"] = { "select_prev", "snippet_backward", "fallback" },
+        ["<C-j>"] = { "select_next", "fallback" },
+        ["<C-k>"] = { "select_prev", "fallback" },
+        ["<C-n>"] = { "select_next", "fallback" },
+        ["<C-p>"] = { "select_prev", "fallback" },
+        ["<C-u>"] = { "scroll_documentation_up", "fallback" },
+        ["<C-d>"] = { "scroll_documentation_down", "fallback" },
+      },
+      appearance = {
+        nerd_font_variant = "mono",
+      },
+      completion = {
+        list = { selection = { preselect = false, auto_insert = true } },
+        menu = {
+          border = "rounded",
+          draw = {
+            columns = {
+              { "label", "label_description", gap = 1 },
+              { "kind_icon", "kind", gap = 1 },
+              { "source_name" }, -- Menampilkan asal saran: [minuet], [copilot], [LSP], dll.
+            },
+          },
+        },
+        documentation = { auto_show = true, window = { border = "rounded" } },
+      },
+      sources = {
+        default = {
+          "lsp",
+          "path",
+          "snippets",
+          "buffer",
+          "lazydev",
+          "minuet",
+          "copilot",
+        },
+        providers = {
+          lazydev = {
+            name = "LazyDev",
+            module = "lazydev.integrations.blink",
+            score_offset = 100,
+          },
+          minuet = {
+            name = "minuet",
+            module = "minuet.blink",
+            async = true,
+            timeout_ms = 3000,
+            score_offset = 50, -- Prioritas lebih tinggi dari Copilot
+          },
+          copilot = {
+            name = "copilot",
+            module = "blink-copilot",
+            async = true,
+            score_offset = 10, -- Prioritas di bawah Minuet
+          },
         },
       },
     },
   },
-},
-
 }
