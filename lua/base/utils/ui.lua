@@ -194,15 +194,12 @@ end
 
 --- Toggle cmp entrirely
 function M.toggle_cmp()
-  if not utils.is_available("nvim-cmp") then -- guard clause
-    utils.notify("Plugin 'nvim-cmp' not available")
+  if not utils.is_available("blink.cmp") then
+    utils.notify("Plugin 'blink.cmp' not available")
     return
   end
-
   vim.g.cmp_enabled = not vim.g.cmp_enabled
-  utils.notify(
-    string.format("Global [AutoCompletion]: `%s`", bool2str(vim.g.cmp_enabled))
-  )
+  utils.notify(string.format("Global [AutoCompletion]: `%s`", bool2str(vim.g.cmp_enabled)))
 end
 
 --- Toggle conceal=2|0
