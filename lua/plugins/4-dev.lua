@@ -21,7 +21,6 @@
 
 --       ## ARTIFICIAL INTELLIGENCE
 --       -> neural                         [chatgpt code generator]
---       -> copilot                        [github code suggestions]
 --       -> guess-indent                   [guess-indent]
 
 --       ## COMPILER
@@ -249,7 +248,23 @@ return {
       },
     },
     config = function(_, opts)
-      require("litee.calltree").setup(opts)
+      local calltree = require("litee.calltree")
+      local lsp_with = vim.lsp.with
+
+      vim.lsp.with = function(handler, override_config)
+        return function(err, result, ctx, config)
+          return handler(
+            err,
+            result,
+            ctx,
+            vim.tbl_deep_extend("force", config or {}, override_config)
+          )
+        end
+      end
+
+      local ok, err = pcall(calltree.setup, opts)
+      vim.lsp.with = lsp_with
+      if not ok then error(err) end
 
       -- Highlight only while on calltree
       vim.api.nvim_create_autocmd({ "WinEnter" }, {
@@ -350,19 +365,6 @@ return {
         },
       })
     end,
-  },
-
-  --  copilot [github code suggestions]
-  --  https://github.com/zbirenbaum/copilot.lua
-  --  Write to get AI suggestion for your code on the fly.
-  --
-  --  NOTE: This plugin is disabled by default.
-  --        To enable it run ':Copilot auth'
-  --        and login using your GitHub account.
-  {
-    "zbirenbaum/copilot.lua",
-    event = "User BaseDefered", -- Ensure it loads before mason-lspconfig.
-    opts = {},
   },
 
   -- [guess-indent]
@@ -787,7 +789,7 @@ return {
     },
   },
 
-  -- AI AUTOCOMPLETION (Minuet OpenRouter + GitHub Copilot) -----------------
+  -- AI AUTOCOMPLETION (Minuet FreePi + OpenRouter) -----------------------
   {
     "milanglacier/minuet-ai.nvim",
     dependencies = {
@@ -801,30 +803,42 @@ return {
           enable_auto_complete = true,
         },
         provider = "openai_compatible",
+        request_timeout = 8,
+        throttle = 3000,
+        debounce = 600,
         provider_options = {
           openai_compatible = {
-            model = "meta/muse-ember-1.1:free",
-            end_point = "https://openrouter.ai/api/v1/chat/completions",
-            api_key = "OPENROUTER_API_KEY",
-            name = "OpenRouter",
-            stream = false,
+            model = "deepseek-v4.1-flash",
+            end_point = "https://inference.freepi.ai/v1/chat/completions",
+            api_key = "FREEPI_API_KEY",
+            name = "FreePi",
+            stream = true,
             optional = {
-              max_tokens = 256,
+              max_tokens = 2048,
               top_p = 0.9,
+            },
+          },
+        },
+        presets = {
+          openrouter = {
+            provider = "openai_compatible",
+            provider_options = {
+              openai_compatible = {
+                model = "meta/muse-ember-1.1:free",
+                end_point = "https://openrouter.ai/api/v1/chat/completions",
+                api_key = "OPENROUTER_API_KEY",
+                name = "OpenRouter",
+                stream = true,
+                optional = {
+                  max_tokens = 2048,
+                  top_p = 0.9,
+                },
+              },
             },
           },
         },
       })
     end,
-  },
-  {
-    "zbirenbaum/copilot.lua",
-    cmd = "Copilot",
-    event = "InsertEnter",
-    opts = {
-      suggestion = { enabled = false },
-      panel = { enabled = false },
-    },
   },
 
   --  TESTING -----------------------------------------------------------------

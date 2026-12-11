@@ -168,7 +168,7 @@ function M.apply_user_lsp_mappings(client, bufnr)
   if not vim.tbl_isempty(lsp_mappings.v) then
     lsp_mappings.v["<leader>l"] = { desc = M.get_icon("ActiveLSP", true) .. "LSP" }
   end
-  M.set_mappings(lsp_mappings, { buffer = bufnr })
+  M.set_mappings(lsp_mappings, { buf = bufnr })
 end
 
 --- Deletes autocmds associated with a specific buffer and autocmd group.
@@ -306,6 +306,11 @@ function M.set_mappings(map_table, base)
         if not cmd then -- if which-key mapping, queue it
           keymap_opts[1], keymap_opts.mode = keymap, mode
           if not keymap_opts.group then keymap_opts.group = keymap_opts.desc end
+          if keymap_opts.buf ~= nil then
+            keymap_opts.buffer = keymap_opts.buf == true and 0
+              or keymap_opts.buf
+            keymap_opts.buf = nil
+          end
           if not M.which_key_queue then M.which_key_queue = {} end
           table.insert(M.which_key_queue, keymap_opts)
         else -- if not which-key mapping, set it
