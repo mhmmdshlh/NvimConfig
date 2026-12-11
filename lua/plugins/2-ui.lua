@@ -582,9 +582,9 @@ return {
     opts = function()
       local enable_conceal = false -- Hide command text if true
       return {
-        presets = { bottom_search = true }, -- The kind of popup used for /
+        presets = { bottom_search = false }, -- Keep search lines in the floating popup
         cmdline = {
-          view = "cmdline", -- The kind of popup used for :
+          view = "cmdline_popup", -- Floating popup for all command-line input
           format = {
             cmdline = { conceal = enable_conceal },
             search_down = { conceal = enable_conceal },
@@ -593,6 +593,11 @@ return {
             lua = { conceal = enable_conceal },
             help = { conceal = enable_conceal },
             input = { conceal = enable_conceal },
+          },
+        },
+        views = {
+          cmdline_popup = {
+            position = { row = 1, col = "50%" }, -- Floating command-line at top
           },
         },
 

@@ -67,7 +67,8 @@ return {
         "~/",
       },
       silent_chdir = true,
-      manual_mode = true,
+      manual_mode = false,
+      detection_methods = { "pattern", "lsp" },
 
       -- Don't chdir for certain buffers
       exclude_chdir = {
@@ -77,7 +78,13 @@ return {
 
       --ignore_lsp = { "lua_ls" },
     },
-    config = function(_, opts) require("project_nvim").setup(opts) end,
+    config = function(_, opts)
+      require("project_nvim").setup(opts)
+      vim.api.nvim_create_autocmd("BufEnter", {
+        group = "project_nvim",
+        callback = require("project_nvim.project").on_buf_enter,
+      })
+    end,
   },
 
   -- trim.nvim [auto trim spaces]
