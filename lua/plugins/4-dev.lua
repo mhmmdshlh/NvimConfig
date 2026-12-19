@@ -349,15 +349,18 @@ return {
   --
   --  NOTE: This plugin is disabled by default.
   --        To enable it set the next env var in your OS:
-  --        OPENAI_API_KEY="my_key_here"
+  --        FREEPI_API_KEY="my_key_here"
   {
     "dense-analysis/neural",
-    cmd = { "Neural" },
+    cmd = { "Neural", "NeuralBuffer" },
     config = function()
       require("neural").setup({
         source = {
           openai = {
-            api_key = vim.env.OPENAI_API_KEY,
+            url = "https://inference.freepi.ai",
+            api_key = vim.env.FREEPI_API_KEY,
+            model = "deepseek-v4.1-flash",
+            use_chat_api = true,
           },
         },
         ui = {

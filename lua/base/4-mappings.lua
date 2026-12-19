@@ -318,22 +318,6 @@ maps.n["<leader>ba"] = {
   function() vim.cmd("wa") end,
   desc = "Write all changed buffers",
 }
-maps.n["]b"] = {
-  function()
-    require("heirline-components.buffer").nav(
-      vim.v.count > 0 and vim.v.count or 1
-    )
-  end,
-  desc = "Next buffer",
-}
-maps.n["[b"] = {
-  function()
-    require("heirline-components.buffer").nav(
-      -(vim.v.count > 0 and vim.v.count or 1)
-    )
-  end,
-  desc = "Previous buffer",
-}
 maps.n[">b"] = {
   function()
     require("heirline-components.buffer").move(
@@ -445,6 +429,10 @@ maps.n["<C-j>"] = {
 -- tabs
 maps.n["]t"] = { function() vim.cmd.tabnext() end, desc = "Next tab" }
 maps.n["[t"] = { function() vim.cmd.tabprevious() end, desc = "Previous tab" }
+
+-- buffers (alternatives to the built-in ]b/[b)
+maps.n["]]"] = { function() vim.cmd.bnext() end, desc = "Next buffer" }
+maps.n["[["] = { function() vim.cmd.bprevious() end, desc = "Previous buffer" }
 
 -- zen mode
 if is_available("zen-mode.nvim") then
@@ -1329,8 +1317,62 @@ end
 
 -- [neural] -----------------------------------------------------------------
 if is_available("neural") then
+  local function neural_ask()
+    if vim.bo.filetype == "neuralbuf" then
+      vim.cmd("NeuralBuffer")
+      return
+    end
+
+    -- Snapshot the buffer before switching to the Neural window.
+    local buf = vim.api.nvim_get_current_buf()
+    local cursor = vim.api.nvim_win_get_cursor(0)[1]
+    local lines = vim.api.nvim_buf_get_lines(buf, 0, -1, false)
+    local max_lines = 400
+    local truncated = #lines > max_lines
+    if truncated then
+      -- shortcut: only 400 lines around the cursor, use NeuralExplain for exact selections
+      local first = math.max(1, cursor - math.floor(max_lines / 2))
+      lines = vim.api.nvim_buf_get_lines(
+        buf,
+        first - 1,
+        first - 1 + max_lines,
+        false
+      )
+    end
+
+    local ctx = {
+      "You are running inside Neovim. Help with the code below. Be concise.",
+      "",
+      "- cwd: " .. vim.fn.getcwd(),
+      "- file: "
+        .. (
+          vim.api.nvim_buf_get_name(buf) ~= ""
+            and vim.api.nvim_buf_get_name(buf)
+          or "(unnamed)"
+        ),
+      "- filetype: "
+        .. (vim.bo[buf].filetype ~= "" and vim.bo[buf].filetype or "(none)"),
+      "",
+      "Buffer content" .. (truncated and " (around cursor)" or "") .. ":",
+    }
+    vim.list_extend(ctx, lines)
+    vim.list_extend(ctx, { "", "---", "" })
+
+    vim.cmd("NeuralBuffer")
+    local nbuf = vim.api.nvim_get_current_buf()
+    if vim.bo[nbuf].filetype ~= "neuralbuf" then return end
+
+    -- Only seed the context once; later prompts keep the running conversation.
+    local existing = vim.api.nvim_buf_get_lines(nbuf, 0, -1, false)
+    if #existing <= 1 and (existing[1] or "") == "" then
+      vim.api.nvim_buf_set_lines(nbuf, 0, -1, false, ctx)
+      vim.api.nvim_win_set_cursor(0, { #ctx, 0 })
+      vim.cmd("startinsert!")
+    end
+  end
+
   maps.n["<leader>a"] = {
-    function() require("neural").prompt() end,
+    neural_ask,
     desc = "Ask chatgpt",
   }
 end

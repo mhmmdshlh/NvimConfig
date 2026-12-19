@@ -159,6 +159,17 @@ return {
     config = function(_, opts)
       -- calling setup() here is necessary to enable conceal and some features.
       require("nvim-treesitter.config").setup(opts)
+
+      -- shortcut: nvim-treesitter main no longer starts highlighting itself,
+      -- so do it per buffer; drop this if the plugin brings it back.
+      local function start_highlight(buf)
+        if not utils.is_big_file(buf) then pcall(vim.treesitter.start, buf) end
+      end
+      vim.api.nvim_create_autocmd("FileType", {
+        desc = "Start treesitter highlighting when a parser is available",
+        callback = function(args) start_highlight(args.buf) end,
+      })
+      start_highlight(vim.api.nvim_get_current_buf())
     end,
   },
 
