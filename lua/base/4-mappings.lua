@@ -103,29 +103,12 @@ maps.n["gx"] = {
 maps.n["<C-s>"] = { "<cmd>w!<cr>", desc = "Force write" }
 maps.n["|"] = { "<cmd>vsplit<cr>", desc = "Vertical Split" }
 maps.n["\\"] = { "<cmd>split<cr>", desc = "Horizontal Split" }
-maps.i["<C-BS>"] = { "<C-W>", desc = "Enable CTRL+backsace to delete." }
+maps.i["<C-BS>"] = { "<C-W>", desc = "Enable CTRL+backspace to delete." }
+maps.i["<C-l>"] = { "<Right>", desc = "Move right in insert mode" }
 maps.n["0"] =
   { "^", desc = "Go to the fist character of the line (aliases 0 to ^)" }
-maps.n["<leader>q"] = { "<cmd>confirm q<cr>", desc = "Quit" }
-maps.n["<leader>q"] = {
-  function()
-    -- Ask user for confirmation
-    local choice =
-      vim.fn.confirm("Do you really want to exit nvim?", "&Yes\n&No", 2)
-    if choice == 1 then
-      -- If user confirms, but there are still files to be saved: Ask
-      vim.cmd("confirm quit")
-    end
-  end,
-  desc = "Quit",
-}
-maps.n["<Tab>"] = {
-  "<Tab>",
-  remap = false,
-  silent = true,
-  expr = false,
-  desc = "FIX: Prevent TAB from behaving like <C-i>, as they share the same internal code",
-}
+maps.n["<leader>q"] = { "<cmd>q<cr>", desc = "Quit" }
+maps.n["<leader>Q"] = { "<cmd>q!<cr>", desc = "Force quit" }
 
 -- clipboard ---------------------------------------------------------------
 
@@ -295,11 +278,11 @@ maps.n["<leader>pc"] =
   { "<cmd>DistroReadChangelog<cr>", desc = "Distro changelog" }
 
 -- buffers/tabs [buffers ]--------------------------------------------------
-maps.n["<leader>c"] = { -- Close window and buffer at the same time.
+maps.n["<leader>C"] = { -- Close window and buffer at the same time.
   function() require("heirline-components.buffer").wipe() end,
   desc = "Wipe buffer",
 }
-maps.n["<leader>C"] = { -- Close buffer keeping the window.
+maps.n["<leader>c"] = { -- Close buffer keeping the window.
   function() require("heirline-components.buffer").close() end,
   desc = "Close buffer",
 }
@@ -431,8 +414,22 @@ maps.n["]t"] = { function() vim.cmd.tabnext() end, desc = "Next tab" }
 maps.n["[t"] = { function() vim.cmd.tabprevious() end, desc = "Previous tab" }
 
 -- buffers (alternatives to the built-in ]b/[b)
-maps.n["]]"] = { function() vim.cmd.bnext() end, desc = "Next buffer" }
-maps.n["[["] = { function() vim.cmd.bprevious() end, desc = "Previous buffer" }
+maps.n["]]"] = {
+  function()
+    require("heirline-components.buffer").nav(
+      vim.v.count > 0 and vim.v.count or 1
+    )
+  end,
+  desc = "Next buffer",
+}
+maps.n["[["] = {
+  function()
+    require("heirline-components.buffer").nav(
+      -(vim.v.count > 0 and vim.v.count or 1)
+    )
+  end,
+  desc = "Previous buffer",
+}
 
 -- zen mode
 if is_available("zen-mode.nvim") then
