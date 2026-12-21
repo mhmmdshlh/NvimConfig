@@ -9,7 +9,7 @@ vim.g.default_colorscheme = "morta"
 -- Options --------------------------------------------------------------------
 vim.opt.breakindent = true -- Wrap indent to match  line start.
 vim.opt.clipboard = "unnamedplus" -- Connection to the system clipboard.
-vim.opt.cmdheight = 0 -- Hide command line unless needed.
+vim.opt.cmdheight = 0 -- 0 to hide command line unless needed.
 vim.opt.completeopt = { "menu", "menuone", "noselect" } -- Options for insert mode completion.
 vim.opt.copyindent = true -- Copy the previous indentation on autoindenting.
 vim.opt.cursorline = true -- Highlight the text line of the cursor.
@@ -30,7 +30,7 @@ vim.opt.preserveindent = true -- Preserve indent structure as much as possible.
 vim.opt.pumheight = 10 -- Height of the pop up menu.
 vim.opt.relativenumber = true -- Show relative numberline.
 vim.opt.shiftwidth = 2 -- Number of space inserted for indentation.
-vim.opt.showmode = false -- Disable showing modes in command line.
+vim.opt.showmode = true -- Showing modes in command line.
 vim.opt.showcmd = true -- Show partial command keys in the statusline or command line.
 vim.opt.showcmdloc = "last" -- Display partial commands in the statusline (or "last").
 vim.opt.showtabline = 2 -- always display tabline.

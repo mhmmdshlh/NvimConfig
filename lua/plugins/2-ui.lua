@@ -425,7 +425,9 @@ return {
         } or nil,
         statusline = { -- UI statusbar
           hl = { fg = "fg", bg = "bg" },
-          lib.component.mode(),
+          lib.component.mode({
+            mode_text = { padding = { left = 1, right = 1 } },
+          }),
           lib.component.git_branch(),
           lib.component.file_info(),
           lib.component.git_diff(),
@@ -767,6 +769,28 @@ return {
     config = function(_, opts)
       require("which-key").setup(opts)
       require("base.utils").which_key_register()
+    end,
+  },
+  {
+    "nvzone/showkeys",
+    event = "VeryLazy", -- Load automatically after Neovim starts
+    cmd = "ShowkeysToggle",
+    keys = {
+      {
+        "<leader>uK",
+        "<cmd>ShowkeysToggle<cr>",
+        desc = "Showkeys toggle [g]",
+      },
+    },
+    opts = {
+      timeout = 2, -- Duration in seconds before keys disappear (can be set to 2 or 3)
+      maxkeys = 5, -- Maximum number of keys shown at once
+      show_count = true, -- Show count for repeated keys (e.g., 3j)
+      position = "top-center", -- bottom-left, bottom-right, bottom-center, top-left, top-right, top-center
+    },
+    config = function(_, opts)
+      require("showkeys").setup(opts)
+      vim.cmd("ShowkeysToggle") -- Auto-enable on startup
     end,
   },
 } -- end of return
