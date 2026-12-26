@@ -792,57 +792,57 @@ return {
     },
   },
 
-  -- AI AUTOCOMPLETION (Minuet FreePi + OpenRouter) -----------------------
-  {
-    "milanglacier/minuet-ai.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    event = "InsertEnter",
-    config = function()
-      require("minuet").setup({
-        notify = "warn",
-        blink = {
-          enable_auto_complete = true,
-        },
-        provider = "openai_compatible",
-        request_timeout = 8,
-        throttle = 3000,
-        debounce = 600,
-        provider_options = {
-          openai_compatible = {
-            model = "deepseek-v4.1-flash",
-            end_point = "https://inference.freepi.ai/v1/chat/completions",
-            api_key = "FREEPI_API_KEY",
-            name = "FreePi",
-            stream = true,
-            optional = {
-              max_tokens = 2048,
-              top_p = 0.9,
-            },
-          },
-        },
-        presets = {
-          openrouter = {
-            provider = "openai_compatible",
-            provider_options = {
-              openai_compatible = {
-                model = "meta/muse-ember-1.1:free",
-                end_point = "https://openrouter.ai/api/v1/chat/completions",
-                api_key = "OPENROUTER_API_KEY",
-                name = "OpenRouter",
-                stream = true,
-                optional = {
-                  max_tokens = 2048,
-                  top_p = 0.9,
-                },
-              },
-            },
-          },
-        },
-      })
-    end,
-  },
+  -- -- AI AUTOCOMPLETION (Minuet FreePi + OpenRouter) -----------------------
+  -- {
+  --   "milanglacier/minuet-ai.nvim",
+  --   dependencies = {
+  --     "nvim-lua/plenary.nvim",
+  --   },
+  --   event = "InsertEnter",
+  --   config = function()
+  --     require("minuet").setup({
+  --       notify = "warn",
+  --       blink = {
+  --         enable_auto_complete = true,
+  --       },
+  --       provider = "openai_compatible",
+  --       request_timeout = 8,
+  --       throttle = 3000,
+  --       debounce = 600,
+  --       provider_options = {
+  --         openai_compatible = {
+  --           model = "deepseek-v4.1-flash",
+  --           end_point = "https://inference.freepi.ai/v1/chat/completions",
+  --           api_key = "FREEPI_API_KEY",
+  --           name = "FreePi",
+  --           stream = true,
+  --           optional = {
+  --             max_tokens = 2048,
+  --             top_p = 0.9,
+  --           },
+  --         },
+  --       },
+  --       presets = {
+  --         openrouter = {
+  --           provider = "openai_compatible",
+  --           provider_options = {
+  --             openai_compatible = {
+  --               model = "meta/muse-ember-1.1:free",
+  --               end_point = "https://openrouter.ai/api/v1/chat/completions",
+  --               api_key = "OPENROUTER_API_KEY",
+  --               name = "OpenRouter",
+  --               stream = true,
+  --               optional = {
+  --                 max_tokens = 2048,
+  --                 top_p = 0.9,
+  --               },
+  --             },
+  --           },
+  --         },
+  --       },
+  --     })
+  --   end,
+  -- },
 
   --  TESTING -----------------------------------------------------------------
   --  Run tests inside of nvim [unit testing]
@@ -970,5 +970,31 @@ return {
         end,
       })
     end,
+  },
+
+  -- GitHub Copilot [AI completion]
+  {
+    "zbirenbaum/copilot.lua",
+    cmd = "Copilot",
+    event = "InsertEnter",
+    opts = {
+      suggestion = {
+        enabled = true,
+        auto_trigger = true, -- Automatically trigger suggestions while typing
+        debounce = 75,
+        keymap = {
+          accept = "<M-l>", -- Alt + l to accept the full suggestion
+          accept_word = "<M-w>", -- Alt + w to accept the next word
+          next = "<M-]>", -- Alt + ] to cycle to the next suggestion
+          prev = "<M-[>", -- Alt + [ to cycle to the previous suggestion
+          dismiss = "<C-]>", -- Ctrl + ] to dismiss the suggestion
+        },
+      },
+      panel = { enabled = false },
+      filetypes = {
+        markdown = true,
+        help = false,
+      },
+    },
   },
 } -- end of return

@@ -786,11 +786,11 @@ return {
       timeout = 2, -- Duration in seconds before keys disappear (can be set to 2 or 3)
       maxkeys = 5, -- Maximum number of keys shown at once
       show_count = true, -- Show count for repeated keys (e.g., 3j)
-      position = "top-center", -- bottom-left, bottom-right, bottom-center, top-left, top-right, top-center
+      position = "bottom-center", -- bottom-left, bottom-right, bottom-center, top-left, top-right, top-center
     },
     config = function(_, opts)
       require("showkeys").setup(opts)
-      vim.cmd("ShowkeysToggle") -- Auto-enable on startup
+      -- vim.cmd("ShowkeysToggle") -- Auto-enable on startup
     end,
   },
 } -- end of return

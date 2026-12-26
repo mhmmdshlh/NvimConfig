@@ -567,7 +567,6 @@ return {
     dependencies = {
       "rafamadriz/friendly-snippets",
       "L3MON4D3/LuaSnip",
-      "milanglacier/minuet-ai.nvim",
     },
     event = "InsertEnter",
     opts = {
@@ -586,28 +585,19 @@ return {
         ["<C-p>"] = { "select_prev", "fallback" },
         ["<C-u>"] = { "scroll_documentation_up", "fallback" },
         ["<C-d>"] = { "scroll_documentation_down", "fallback" },
-
-        -- manually trigger Minuet
-        ["<A-y>"] = {
-          function(cmp)
-            vim.notify("Alt+y pressed, showing Minuet", vim.log.levels.INFO)
-            cmp.show({ providers = { "minuet" } })
-          end,
-        },
       },
       appearance = {
         nerd_font_variant = "mono",
       },
       completion = {
         list = { selection = { preselect = false, auto_insert = true } },
-        ghost_text = { enabled = true, show_without_selection = true },
         menu = {
           border = "rounded",
           draw = {
             columns = {
               { "label", "label_description", gap = 1 },
               { "kind_icon", "kind", gap = 1 },
-              { "source_name" }, -- Menampilkan asal saran: [minuet], [LSP], dll.
+              { "source_name" },
             },
           },
         },
@@ -620,20 +610,12 @@ return {
           "snippets",
           "buffer",
           "lazydev",
-          "minuet",
         },
         providers = {
           lazydev = {
             name = "LazyDev",
             module = "lazydev.integrations.blink",
             score_offset = 100,
-          },
-          minuet = {
-            name = "minuet",
-            module = "minuet.blink",
-            async = true,
-            timeout_ms = 8000,
-            score_offset = 50,
           },
         },
       },

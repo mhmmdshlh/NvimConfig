@@ -85,6 +85,15 @@ local icons = {
   t = { desc = get_icon("Terminal", true) .. " Terminal" },
 }
 
+-- Return the directory of the current buffer, or fallback to global cwd
+local function buf_dir()
+  local dir = vim.fn.expand("%:p:h")
+  if dir == "" or vim.bo.buftype ~= "" or vim.fn.isdirectory(dir) == 0 then
+    return vim.fn.getcwd()
+  end
+  return vim.fs.root(0, { ".git", "package.json", "go.mod" }) or dir
+end
+
 -- standard Operations -----------------------------------------------------
 maps.n["j"] =
   { "v:count == 0 ? 'gj' : 'j'", expr = true, desc = "Move cursor down" }
@@ -109,6 +118,42 @@ maps.n["0"] =
   { "^", desc = "Go to the fist character of the line (aliases 0 to ^)" }
 maps.n["<leader>q"] = { "<cmd>q<cr>", desc = "Quit" }
 maps.n["<leader>Q"] = { "<cmd>q!<cr>", desc = "Force quit" }
+
+-- Add spaces in normal mode (supports count, e.g., 3]<space>)
+maps.n["]<space>"] = {
+  function() return "a" .. string.rep(" ", vim.v.count1) .. "<Esc>" end,
+  expr = true,
+  desc = "Add space(s) after cursor",
+}
+maps.n["[<space>"] = {
+  function() return "i" .. string.rep(" ", vim.v.count1) .. "<Esc>" end,
+  expr = true,
+  desc = "Add space(s) before cursor",
+}
+
+-- Add blank lines in normal mode (supports count, e.g., 3]<cr>)
+maps.n["]<cr>"] = {
+  function() return vim.v.count1 .. "o<Esc>" end,
+  expr = true,
+  desc = "Add blank line(s) below",
+}
+maps.n["[<cr>"] = {
+  function() return vim.v.count1 .. "O<Esc>" end,
+  expr = true,
+  desc = "Add blank line(s) above",
+}
+
+-- Move lines up/down (Normal & Visual mode)
+maps.n["<A-j>"] = { "<cmd>m .+1<cr>==", desc = "Move line down" }
+maps.n["<A-k>"] = { "<cmd>m .-2<cr>==", desc = "Move line up" }
+maps.v["<A-j>"] = { ":m '>+1<cr>gv=gv", desc = "Move selection down" }
+maps.v["<A-k>"] = { ":m '<-2<cr>gv=gv", desc = "Move selection up" }
+
+-- Duplicate lines up/down (Normal & Visual mode)
+maps.n["<A-S-j>"] = { "yyp", desc = "Duplicate line down" }
+maps.n["<A-S-k>"] = { "yyP", desc = "Duplicate line up" }
+maps.v["<A-S-j>"] = { "y`>p", desc = "Duplicate selection down" }
+maps.v["<A-S-k>"] = { "y`<P", desc = "Duplicate selection up" }
 
 -- clipboard ---------------------------------------------------------------
 
@@ -677,15 +722,17 @@ end
 -- yazi
 if is_available("yazi.nvim") and vim.fn.executable("yazi") == 1 then
   maps.n["<leader>r"] = {
-    -- TODO: use 'Yazi toggle' instead once yazi v0.4.0 is released.
-    "<cmd>Yazi<CR>",
+    function() require("yazi").yazi(nil, buf_dir()) end,
     desc = "File browser",
   }
 end
 
 -- neotree
 if is_available("neo-tree.nvim") then
-  maps.n["<leader>e"] = { "<cmd>Neotree toggle<cr>", desc = "Neotree" }
+  maps.n["<leader>e"] = {
+    function() vim.cmd("Neotree toggle dir=" .. vim.fn.fnameescape(buf_dir())) end,
+    desc = "Neotree",
+  }
 end
 
 -- session manager ---------------------------------------------------------
@@ -866,7 +913,7 @@ if is_available("telescope.nvim") then
     desc = "Find buffers",
   }
   maps.n["<leader>fc"] = {
-    function() require("telescope.builtin").grep_string() end,
+    function() require("telescope.builtin").grep_string({ cwd = buf_dir() }) end,
     desc = "Find word under cursor in project",
   }
   maps.n["<leader>fC"] = {
@@ -876,11 +923,16 @@ if is_available("telescope.nvim") then
 
   -- Let's disable this. It is way too imprecise. Use rnvimr instead.
   maps.n["<leader>ff"] = {
-    function() require("telescope.builtin").find_files({ hidden = true }) end,
+    function()
+      require("telescope.builtin").find_files({
+        hidden = true,
+        cwd = buf_dir(),
+      })
+    end,
     desc = "Find all files",
   }
   maps.n["<leader>fF"] = {
-    function() require("telescope.builtin").find_files() end,
+    function() require("telescope.builtin").find_files({ cwd = buf_dir() }) end,
     desc = "Find files (no hidden)",
   }
 
@@ -936,12 +988,13 @@ if is_available("telescope.nvim") then
           args.additional_args = { "--hidden", "--no-ignore" }
           return args.additional_args
         end,
+        cwd = buf_dir(),
       })
     end,
     desc = "Find words in project",
   }
   maps.n["<leader>fW"] = {
-    function() require("telescope.builtin").live_grep() end,
+    function() require("telescope.builtin").live_grep({ cwd = buf_dir() }) end,
     desc = "Find words in project (no hidden)",
   }
   maps.n["<leader>f/"] = {

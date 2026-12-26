@@ -467,6 +467,7 @@ return {
           },
           hijack_netrw_behavior = "open_current",
           use_libuv_file_watcher = true,
+          bind_to_cwd = false, -- Prevent neo-tree from changing root when global cwd changes
         },
         event_handlers = {
           {
