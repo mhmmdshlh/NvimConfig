@@ -163,7 +163,16 @@ return {
       -- shortcut: nvim-treesitter main no longer starts highlighting itself,
       -- so do it per buffer; drop this if the plugin brings it back.
       local function start_highlight(buf)
-        if not utils.is_big_file(buf) then pcall(vim.treesitter.start, buf) end
+        if utils.is_big_file(buf) then
+          -- ftplugins can start treesitter again after this autocmd
+          vim.schedule(function()
+            if vim.api.nvim_buf_is_valid(buf) then
+              pcall(vim.treesitter.stop, buf)
+            end
+          end)
+        else
+          pcall(vim.treesitter.start, buf)
+        end
       end
       vim.api.nvim_create_autocmd("FileType", {
         desc = "Start treesitter highlighting when a parser is available",
@@ -181,6 +190,11 @@ return {
     ft = { "markdown" },
     dependencies = { "nvim-treesitter/nvim-treesitter" },
     opts = {
+      -- rendering gets sluggish on long markdown buffers
+      ignore = function(buf)
+        return utils.is_big_file(buf)
+          or vim.api.nvim_buf_line_count(buf) > 1000
+      end,
       heading = {
         sign = false,
         icons = require("base.utils").get_icon("RenderMarkdown"),
@@ -443,8 +457,6 @@ return {
         { path = "nvim-spectre", mods = { "spectre" } },
         { path = "neo-tree.nvim", mods = { "neo-tree" } },
         { path = "nui.nvim", mods = { "nui" } },
-        { path = "nvim-ufo", mods = { "ufo" } },
-        { path = "promise-async", mods = { "promise-async" } },
         { path = "nvim-neoclip.lua", mods = { "neoclip", "telescope" } },
         { path = "zen-mode.nvim", mods = { "zen-mode" } },
         { path = "vim-suda", mods = { "suda" } }, -- has vimscript

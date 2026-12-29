@@ -417,12 +417,9 @@ return {
             lib.component.aerial(),
           },
         },
-        statuscolumn = { -- UI left column
-          init = function(self) self.bufnr = vim.api.nvim_get_current_buf() end,
-          lib.component.foldcolumn(),
-          lib.component.numbercolumn(),
-          lib.component.signcolumn(),
-        } or nil,
+        -- Use Neovim's native statuscolumn; heirline's Lua statuscolumn is
+        -- re-evaluated per visible line on every scroll and causes lag.
+        statuscolumn = nil,
         statusline = { -- UI statusbar
           hl = { fg = "fg", bg = "bg" },
           lib.component.mode({

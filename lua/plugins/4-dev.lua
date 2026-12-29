@@ -199,13 +199,7 @@ return {
         desc = "Aerial: When aerial is opened, close all its folds.",
         callback = function()
           local is_aerial = vim.bo.filetype == "aerial"
-          local is_ufo_available =
-            require("base.utils").is_available("nvim-ufo")
-          if
-            is_ufo_available
-            and is_aerial
-            and vim.b.new_aerial_session == nil
-          then
+          if is_aerial and vim.b.new_aerial_session == nil then
             vim.b.new_aerial_session = false
             require("aerial").tree_set_collapse_level(0, 0)
           end

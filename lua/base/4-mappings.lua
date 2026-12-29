@@ -30,7 +30,6 @@
 --       -> toggleterm.nvim
 --       -> dap.nvim                           [debugger]
 --       -> tests                              [tests]
---       -> nvim-ufo
 --       -> code documentation                 [docs]
 --       -> ask chatgpt                        [neural]
 --       -> hop.nvim
@@ -1299,32 +1298,6 @@ maps.n["<leader>Te"] = {
   function() vim.cmd("TestNodejsE2e") end,
   desc = "E2e",
 }
-
--- nvim-ufo [code folding] --------------------------------------------------
-if is_available("nvim-ufo") then
-  maps.n["zR"] =
-    { function() require("ufo").openAllFolds() end, desc = "Open all folds" }
-  maps.n["zM"] =
-    { function() require("ufo").closeAllFolds() end, desc = "Close all folds" }
-  maps.n["zr"] = {
-    function() require("ufo").openFoldsExceptKinds() end,
-    desc = "Fold less",
-  }
-  maps.n["zm"] =
-    { function() require("ufo").closeFoldsWith() end, desc = "Fold more" }
-  maps.n["zp"] = {
-    function() require("ufo").peekFoldedLinesUnderCursor() end,
-    desc = "Peek fold",
-  }
-  maps.n["zn"] = {
-    function() require("ufo").openFoldsExceptKinds({ "comment" }) end,
-    desc = "Fold comments",
-  }
-  maps.n["zN"] = {
-    function() require("ufo").openFoldsExceptKinds({ "region" }) end,
-    desc = "Fold region",
-  }
-end
 
 -- code docmentation [docs] -------------------------------------------------
 

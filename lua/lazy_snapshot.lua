@@ -31,8 +31,6 @@ return {
   { "jay-babu/mason-nvim-dap.nvim", commit = "9a10e096703966335bd5c46c8c875d5b0690dade" },
   { "jbyuki/one-small-step-for-vimkind", commit = "1af6ffb9b5229a856e8090fa2f690e0931a5aace" },
   { "jfpedroza/neotest-elixir", commit = "a242aebeaa6997c1c149138ff77f6cacbe33b6fc" },
-  { "kevinhwang91/nvim-ufo", commit = "ab3eb124062422d276fae49e0dd63b3ad1062cfc" },
-  { "kevinhwang91/promise-async", commit = "119e8961014c9bfaf1487bf3c2a393d254f337e2" },
   { "kosayoda/nvim-lightbulb", commit = "b8c08c5f3b1586dfcdd9f34d7d54fe6982e01ac9" },
   { "lambdalisue/vim-suda", version = "^2" },
   { "lawrence-laz/neotest-zig", commit = "de63f3b9a182d374d2e71cf44385326682ec90e7" },

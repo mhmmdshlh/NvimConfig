@@ -16,8 +16,9 @@ vim.opt.cursorline = true -- Highlight the text line of the cursor.
 vim.opt.expandtab = true -- Enable the use of space in tab.
 vim.opt.fileencoding = "utf-8" -- File content encoding for the buffer.
 vim.opt.fillchars = { eob = " " } -- Disable `~` on nonexistent lines.
-vim.opt.foldenable = true -- Enable fold for nvim-ufo.
-vim.opt.foldlevel = 99 -- set highest foldlevel for nvim-ufo.
+vim.opt.foldenable = true -- Enable fold.
+vim.opt.foldmethod = "indent" -- Native indent folding is cheap on big buffers.
+vim.opt.foldlevel = 99 -- Start with all code unfolded.
 vim.opt.foldlevelstart = 99 -- Start with all code unfolded.
 vim.opt.foldcolumn = "1" -- Show foldcolumn in nvim 0.9+.
 vim.opt.ignorecase = true -- Case insensitive searching.
@@ -73,7 +74,7 @@ end -- Enable scroll for android
 -- Globals --------------------------------------------------------------------
 vim.g.mapleader = " " -- Set leader key.
 vim.g.maplocalleader = "," -- Set default local leader key.
-vim.g.big_file = { size = 1024 * 5000, lines = 50000 } -- For files bigger than this, disable 'treesitter' (+5Mb).
+vim.g.big_file = { size = 3 * 1024 * 1024, lines = math.huge } -- Only size matters: skip heavy features above 3MB.
 
 -- The next globals are toggleable with <space + l + u>
 vim.g.autoformat_enabled = true -- Enable auto formatting at start.
